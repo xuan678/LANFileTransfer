@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f1eb">
+  <meta name="description" content="LanChat：无需安装客户端的局域网聊天与文件传输工具">
+  <title>LanChat · 局域网聊天与文件传输</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- 内联 SVG 图标库：不依赖任何外部 CDN -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8h5V7M6.5 7l.9 12.2h9.2L17.5 7M10 11v4.5M14 11v4.5"/></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6M4.5 11.5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2M5 19.5h14"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 9.8 14.2M20.5 3.5l-6.6 17-4.1-6.3-6.3-4.1 17-6.6Z"/></symbol>
+      <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.2-8.2a3.4 3.4 0 0 1 4.8 4.8l-8.1 8.1a1.8 1.8 0 0 1-2.5-2.5l7.2-7.2"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18L12 4Z"/><path d="M12 9.5v4.8M12 17.2v.1"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0 5.5-5.5M12 19l-5.5-5.5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></symbol>
+      <symbol id="i-upload-cloud" viewBox="0 0 24 24"><path d="M7.5 18.5a4.5 4.5 0 0 1-.7-8.95 6 6 0 0 1 11.55 1.6A3.8 3.8 0 0 1 17.8 18.5M12 16V9.5m0 0-3 3m3-3 3 3"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 9.5a12 12 0 0 1 17 0M6.5 12.8a7.8 7.8 0 0 1 11 0M9.5 16a3.6 3.6 0 0 1 5 0M12 19.2v.1"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.4"/><path d="M6 6h1.5v1.5H6zM16.5 6H18v1.5h-1.5zM6 16.5h1.5V18H6zM14 14h2.4v2.4H14zM18 14h2.5v2.5H18zM14 18.2h2.4V20H14zM18.5 18.5H21V21h-2.5zM16.8 16.8h1.7v1.7h-1.7z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="10.5" height="10.5" rx="2.4"/><path d="M15 9V6.8A2.3 2.3 0 0 0 12.7 4.5H6.8A2.3 2.3 0 0 0 4.5 6.8v5.9A2.3 2.3 0 0 0 6.8 15H9"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6.2v11.6l9.3-5.8Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 17.5V6.2l9-2v10.6"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="15.5" cy="14.8" r="2.5"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app" id="app">
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- 左侧：当前设备、在线列表、缓存信息 -->
+    <aside class="sidebar" id="sidebar" aria-label="设备与缓存面板">
+      <header class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#149486"/>
+              <stop offset="1" stop-color="#0a5f57"/>
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="13" fill="url(#brandGradient)"/>
+          <path d="M10.5 20.6 29 10.5l-5.4 18.7-4.1-6.5-4.9-2.1Z" fill="#fff" fill-opacity=".96"/>
+          <path d="m19.5 22.7 9.4-12.1" stroke="#0c6d63" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-copy">
+          <h1>LanChat</h1>
+          <p>局域网聊天与文件传输</p>
+        </div>
+        <button type="button" class="icon-button mobile-only sidebar-close" id="closeSidebarBtn" aria-label="关闭面板">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+
+      <section class="me-card" aria-label="本机设备">
+        <div class="avatar avatar-lg" id="meAvatar">我</div>
+        <div class="me-info">
+          <span class="eyebrow">本机设备</span>
+          <form class="name-form" id="nameForm" autocomplete="off">
+            <input id="nameInput" name="name" type="text" maxlength="20" placeholder="给设备起个名字"
+                   aria-label="设备名称" spellcheck="false" autocapitalize="off">
+            <button type="submit" class="icon-button name-save" id="saveNameBtn" title="保存名称" aria-label="保存设备名称">
+              <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="devices-section" aria-labelledby="devicesHeading">
+        <div class="section-heading">
+          <h2 id="devicesHeading">在线设备</h2>
+          <span class="count-badge" id="onlineCount" aria-label="在线设备数量">0</span>
+        </div>
+        <ul class="device-list" id="deviceList"></ul>
+      </section>
+
+      <section class="cache-card" aria-label="本地缓存信息">
+        <div class="cache-head">
+          <span class="cache-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-database"></use></svg>
+          </span>
+          <div class="cache-heading">
+            <strong>本地缓存</strong>
+            <span class="cache-status"><i aria-hidden="true"></i>历史记录已启用</span>
+          </div>
+        </div>
+        <p class="cache-tip">新设备连接时回放最近 <span id="replayLimit">500</span> 条，<br>刷新页面后记录仍在。</p>
+        <code class="cache-path" id="cachePath" title="缓存目录">正在读取缓存位置…</code>
+        <button type="button" class="btn btn-danger-soft btn-block" id="clearCacheBtn">
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+          清除缓存
+        </button>
+      </section>
+
+      <footer class="sidebar-foot">
+        <svg class="icon" aria-hidden="true"><use href="#i-wifi"></use></svg>
+        无需安装 · 同一局域网即可互传
+      </footer>
+    </aside>
+
+    <!-- 右侧：聊天区 -->
+    <main class="chat">
+      <header class="chat-header">
+        <button type="button" class="icon-button mobile-only" id="openSidebarBtn"
+                aria-label="打开设备与缓存面板" aria-controls="sidebar" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+        <div class="channel-mark" aria-hidden="true">#</div>
+        <div class="chat-title">
+          <h2>公共频道</h2>
+          <p>所有在线设备都能看到这里的消息</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="join-btn" id="joinBtn" title="扫码加入对话" aria-label="扫码加入对话">
+            <svg class="icon" aria-hidden="true"><use href="#i-qr"></use></svg>
+            <span class="join-btn-label">扫码加入</span>
+          </button>
+          <div class="conn-pill" id="connPill" data-state="connecting" role="status" aria-live="polite">
+            <span class="conn-dot" aria-hidden="true"></span>
+            <span id="connText">连接中</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="messages-wrap" aria-label="聊天记录">
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions">
+          <div class="messages-inner" id="messagesInner"></div>
+        </div>
+        <button type="button" class="scroll-bottom" id="scrollBottomBtn" hidden aria-label="回到最新消息">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+        </button>
+      </section>
+
+      <footer class="composer-wrap">
+        <!-- 待发送文件队列：发送前可预览、可移除 -->
+        <section class="file-queue" id="fileQueue" aria-label="待发送文件队列" hidden>
+          <div class="queue-head">
+            <span class="queue-title" id="queueTitle">发送队列</span>
+            <span class="queue-note">发送前可移除</span>
+          </div>
+          <div class="queue-list" id="queueList"></div>
+        </section>
+
+        <div class="composer" id="composer">
+          <div class="drop-hint" aria-hidden="true">
+            <svg class="icon"><use href="#i-upload-cloud"></use></svg>
+            松开鼠标，将文件加入发送队列
+          </div>
+          <textarea id="messageInput" name="message" rows="1" maxlength="4000"
+                    placeholder="输入消息，或把文件拖到这里…" aria-label="消息内容"></textarea>
+          <div class="composer-bar">
+            <div class="composer-tools">
+              <button type="button" class="icon-button attach-btn" id="attachBtn" title="选择文件" aria-label="选择文件">
+                <svg class="icon" aria-hidden="true"><use href="#i-paperclip"></use></svg>
+              </button>
+              <input type="file" id="fileInput" multiple hidden>
+              <span class="composer-hint">Enter 发送 · Shift+Enter 换行</span>
+            </div>
+            <button type="button" class="send-btn" id="sendBtn" aria-label="发送消息或文件">
+              <span class="send-label" id="sendLabel">发送</span>
+              <svg class="icon send-icon" aria-hidden="true"><use href="#i-send"></use></svg>
+              <span class="send-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <p class="composer-note">文件通过局域网直传，单个文件最大 <span id="maxUploadLabel">2 GB</span></p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 清除缓存二次确认弹窗 -->
+  <dialog class="modal" id="clearDialog" aria-labelledby="clearDialogTitle" aria-describedby="clearDialogDesc">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg class="icon"><use href="#i-alert"></use></svg>
+      </div>
+      <h2 id="clearDialogTitle">清除全部缓存？</h2>
+      <p class="modal-desc" id="clearDialogDesc">将清空聊天记录和已上传文件，且<strong>不可恢复</strong>。</p>
+      <ul class="modal-list">
+        <li><span>聊天记录</span><span>清空 <code>messages.jsonl</code> 中的全部消息</span></li>
+        <li><span>已上传文件</span><span>删除 <code>uploads/</code> 下的全部文件，历史文件下载将失效</span></li>
+        <li><span>服务状态</span><span>服务继续运行，程序代码与缓存目录本身不会被删除</span></li>
+      </ul>
+      <p class="modal-path-label">缓存目录</p>
+      <code class="modal-path" id="clearDialogPath">—</code>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="clearCancelBtn">取消</button>
+        <button type="button" class="btn btn-danger" id="clearConfirmBtn">
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+          <span id="clearConfirmLabel">确认清除</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 扫码加入弹窗：局域网 IP / mDNS 域名二维码切换 -->
+  <dialog class="modal join-modal" id="joinDialog" aria-labelledby="joinDialogTitle" aria-describedby="joinDialogDesc">
+    <div class="modal-card join-modal-card">
+      <button type="button" class="icon-button join-close" id="joinCloseBtn" aria-label="关闭扫码加入弹窗">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <div class="join-head">
+        <div class="modal-icon join-icon" aria-hidden="true">
+          <svg class="icon"><use href="#i-qr"></use></svg>
+        </div>
+        <div>
+          <h2 id="joinDialogTitle">扫码加入对话</h2>
+          <p class="modal-desc join-desc" id="joinDialogDesc">同一 Wi-Fi 下用手机或平板相机扫描，浏览器会直接打开并加入公共频道，无需安装任何应用。</p>
+        </div>
+      </div>
+      <div class="join-qr-stage">
+        <div class="join-qr-frame">
+          <img id="joinQrImg" class="join-qr-img" alt="扫码加入 LanChat 的二维码" width="248" height="248">
+        </div>
+      </div>
+      <div class="join-targets" id="joinTargets" role="group" aria-label="二维码地址类型">
+        <button type="button" class="join-target is-active" id="joinTargetLan" data-target="lan" aria-pressed="true">局域网 IP（推荐）</button>
+        <button type="button" class="join-target" id="joinTargetDomain" data-target="domain" aria-pressed="false">mDNS 域名</button>
+      </div>
+      <p class="join-warning" id="joinWarning" hidden></p>
+      <div class="join-url-row">
+        <code class="join-url" id="joinUrlText">—</code>
+        <button type="button" class="btn btn-ghost join-copy-btn" id="joinCopyBtn">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+          <span>复制</span>
+        </button>
+      </div>
+      <p class="join-footnote" id="joinFootnote">扫码设备需与本机处于同一局域网；首次访问如果弹出防火墙提示，请选择允许“专用网络”。</p>
+    </div>
+  </dialog>
+
+  <!-- 图片大图预览（灯箱） -->
+  <dialog class="lightbox" id="lightbox" aria-label="图片预览">
+    <div class="lightbox-inner" id="lightboxInner">
+      <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="关闭图片预览">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <img class="lightbox-img" id="lightboxImg" alt="">
+      <div class="lightbox-bar">
+        <span class="lightbox-name" id="lightboxName"></span>
+        <a class="lightbox-download" id="lightboxDownload" href="#" download>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          下载原文件
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">LanChat 需要启用 JavaScript 才能收发消息。</div>
+  </noscript>
+  <script src="/app.js" defer></script>
+</body>
+</html>

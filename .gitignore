@@ -1,0 +1,9 @@
+.venv/
+.workbuddy/
+__pycache__/
+*.py[cod]
+lanchat_cache/
+tests/_shots/
+*.log
+build/
+dist/
